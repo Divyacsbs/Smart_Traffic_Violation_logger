@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Violation History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+
+<h2>Violation History</h2>
+
+<!-- FILTER FORM -->
+
+<form method="POST" class="row g-3 mb-4">
+
+<div class="col-md-3">
+<input type="text" name="vehicle_number" class="form-control" placeholder="Vehicle Number">
+</div>
+
+<div class="col-md-2">
+<select name="violation_type" class="form-control">
+<option value="">Violation Type</option>
+<option>No Helmet</option>
+<option>Overspeeding</option>
+<option>Signal Jump</option>
+<option>No Seat Belt</option>
+<option>Triple Riding</option>
+<option>Mobile Phone Driving</option>
+</select>
+</div>
+
+<div class="col-md-2">
+<input type="date" name="date" class="form-control">
+</div>
+
+<div class="col-md-2">
+<select name="status" class="form-control">
+<option value="">Status</option>
+<option>Paid</option>
+<option>Unpaid</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<button type="submit" class="btn btn-primary">Filter</button>
+<a href="/history" class="btn btn-secondary">Reset</a>
+</div>
+
+</form>
+
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Vehicle</th>
+<th>Type</th>
+<th>Location</th>
+<th>Date</th>
+<th>Fine</th>
+<th>Status</th>
+<th>QR</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for v in violations %}
+
+<tr>
+
+<td>{{ v.id }}</td>
+<td>{{ v.vehicle_number }}</td>
+<td>{{ v.violation_type }}</td>
+<td>{{ v.location }}</td>
+<td>{{ v.date }}</td>
+<td>{{ v.fine_amount }}</td>
+
+<td>
+{% if v.status == "Paid" %}
+<span class="text-success">Paid</span>
+{% else %}
+<span class="text-danger">Unpaid</span>
+{% endif %}
+</td>
+
+<td>
+<img src="{{ url_for('static', filename='qr_' + v.id|string + '.png') }}" width="80">
+</td>
+
+<td>
+{% if v.status == "Unpaid" %}
+<a href="/pay/{{ v.id }}" class="btn btn-warning btn-sm">Mark as Paid</a>
+{% else %}
+✔
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+<a href="/" class="btn btn-secondary">Back to Home</a>
+
+</div>
+
+</body>
+</html>
